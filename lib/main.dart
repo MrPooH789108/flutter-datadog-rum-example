@@ -5,13 +5,13 @@ import 'package:datadog_session_replay/datadog_session_replay.dart';
 
 Future<void> main() async { 
     final configuration = DatadogConfiguration(
-    clientToken: 'pube549195e885b7cff990f18e533a627b0',
+    clientToken: '',
     env: 'dev',
     site: DatadogSite.us1,
     nativeCrashReportEnabled: true,
     loggingConfiguration: DatadogLoggingConfiguration(),
     rumConfiguration: DatadogRumConfiguration(
-      applicationId: '974abd6c-b942-4f69-affb-a15457443409',
+      applicationId: '',
     ) 
   )..enableSessionReplay(
       DatadogSessionReplayConfiguration(
