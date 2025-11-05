@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:datadog_flutter_plugin/datadog_flutter_plugin.dart';
-import 'package:datadog_session_replay/datadog_session_replay.dart';
 import 'package:datadog_tracking_http_client/datadog_tracking_http_client.dart';
 import 'package:http/http.dart' as http;
 import 'dart:async';
 
-
-Future<void> main() async { 
+//void main() {
+Future<void> main() async {
     final configuration = DatadogConfiguration(
-    clientToken: '',
+    clientToken: 'pube549195e885b7cff990f18e533a627b0',
     env: 'dev',
     site: DatadogSite.us1,
     nativeCrashReportEnabled: true,
@@ -16,59 +15,38 @@ Future<void> main() async {
     firstPartyHosts: ['https://dog.ceo/'],
     service: 'flutter-app',
     rumConfiguration: DatadogRumConfiguration(
-      applicationId: '',
+      applicationId: '974abd6c-b942-4f69-affb-a15457443409',
       traceSampleRate: 100.0
     ) 
-  )..enableHttpTracking()..enableSessionReplay(
-      DatadogSessionReplayConfiguration(
-          // Setup default text, image, and touch privacy
-          textAndInputPrivacyLevel: TextAndInputPrivacyLevel.maskSensitiveInputs,
-          touchPrivacyLevel: TouchPrivacyLevel.show,
-          // Setup session replay sample rate.
-          replaySampleRate: 100.0,
-      ),
-  );
-
-  await DatadogSdk.runApp(configuration, TrackingConsent.granted, () async {
+  )..enableHttpTracking();
+    await DatadogSdk.runApp(configuration, TrackingConsent.granted, () async {
     DatadogSdk.instance.setUserInfo(
       id: "1234",
       name: "John Doe",
       email: "john@doe.com",
     );
-    runApp(const MyApp());
-    });
+  runApp(const MyApp());
+  });
 }
 
-class MyApp extends StatefulWidget {
+class MyApp extends StatelessWidget {
   const MyApp({super.key});
+
   // This widget is the root of your application.
   @override
-  State<MyApp> createState() => _MyAppState();
-}
-
-class _MyAppState extends State<MyApp> {
-  final captureKey = GlobalKey();
-  @override
   Widget build(BuildContext context) {
-    return SessionReplayCapture(
-      key: captureKey,
-      rum: DatadogSdk.instance.rum!,
-      sessionReplay: DatadogSessionReplay.instance!,
-      child: MaterialApp(
-        title: 'Flutter Demo',
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-        ),
-        home: const MyHomePage(title: 'Flutter Demo Home Page'),
-        navigatorObservers: [
-            DatadogNavigationObserver(datadogSdk: DatadogSdk.instance),
-            
-        ],
+    return MaterialApp(
+      title: 'Flutter Demo',
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-    ); 
+      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      navigatorObservers: [
+            DatadogNavigationObserver(datadogSdk: DatadogSdk.instance), 
+        ],
+    );
   }
 }
-
 
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
