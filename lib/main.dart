@@ -7,7 +7,7 @@ import 'dart:async';
 //void main() {
 Future<void> main() async {
     final configuration = DatadogConfiguration(
-    clientToken: 'pube549195e885b7cff990f18e533a627b0',
+    clientToken: '',
     env: 'dev',
     site: DatadogSite.us1,
     nativeCrashReportEnabled: true,
@@ -15,7 +15,7 @@ Future<void> main() async {
     firstPartyHosts: ['https://dog.ceo/'],
     service: 'flutter-app',
     rumConfiguration: DatadogRumConfiguration(
-      applicationId: '974abd6c-b942-4f69-affb-a15457443409',
+      applicationId: '',
       traceSampleRate: 100.0
     ) 
   )..enableHttpTracking();
